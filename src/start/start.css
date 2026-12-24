@@ -1,0 +1,459 @@
+/* Стартове меню та підготовка. Усе обмежено коренем .lab01-app */
+.lab01-app {
+  --bg: #f4f5f2;
+  --line: #dfe2dc;
+  --text: #1f2328;
+  --muted: #59606a;
+  --accent: #2563eb;
+  --accent-soft: #e5edfd;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.lab01-app [hidden] {
+  display: none !important;
+}
+.lab01-app .lab-host {
+  height: 100%;
+}
+.lab01-app .screen,
+.lab01-app .screen * {
+  box-sizing: border-box;
+}
+.lab01-app .screen {
+  height: 100%;
+}
+.lab01-app .screen button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lab01-app .screen :focus-visible {
+  outline: 3px solid #9dbcf8;
+  outline-offset: 2px;
+}
+.lab01-app .btn {
+  padding: 7px 14px;
+  font-size: 15px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lab01-app .btn:hover {
+  border-color: #b8bdb5;
+}
+.lab01-app .screen .btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.lab01-app .btn.primary:hover {
+  background: #1d4fd0;
+}
+.lab01-app .loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.lab01-app .loading p {
+  max-width: 48ch;
+  margin: 0;
+}
+
+/* ---------- стартове меню ---------- */
+.lab01-app .menu {
+  display: flex;
+  align-items: center;
+  padding: 32px clamp(16px, 7vw, 120px);
+  overflow-y: auto;
+  background-size: cover;
+  background-position: 70% center;
+}
+.lab01-app .menu-card {
+  width: min(460px, 100%);
+  margin: auto 0;
+  padding: 32px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(40, 55, 45, 0.18);
+}
+.lab01-app .menu-num {
+  margin: 0;
+  color: var(--muted);
+}
+.lab01-app .menu h1 {
+  margin: 4px 0 12px;
+  font-size: 30px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.lab01-app .menu-lead {
+  margin: 0 0 24px;
+}
+.lab01-app .choice {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 18px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #c9cec6;
+  border-radius: 10px;
+}
+.lab01-app .choice:hover {
+  border-color: var(--accent);
+}
+.lab01-app .choice-title {
+  display: block;
+  font-size: 19px;
+  font-weight: 650;
+}
+.lab01-app .choice-hint {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.lab01-app .screen .choice.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.lab01-app .choice.primary:hover {
+  background: #1d4fd0;
+}
+.lab01-app .choice.primary .choice-hint {
+  color: #e5edfd;
+}
+
+/* ---------- підготовка: каркас ---------- */
+.lab01-app .guide {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.lab01-app .guide-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.lab01-app .guide-title {
+  font-weight: 650;
+  font-size: 17px;
+}
+.lab01-app .guide-head .primary {
+  margin-left: auto;
+}
+.lab01-app .guide-body {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 0;
+}
+.lab01-app .guide-nav {
+  padding: 16px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+}
+.lab01-app .nav-group {
+  margin: 0 0 4px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lab01-app .nav-item + .nav-group {
+  margin-top: 20px;
+}
+.lab01-app .nav-item {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 15px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+.lab01-app .nav-item:hover {
+  background: #e9ece6;
+}
+.lab01-app .screen .nav-item[aria-current] {
+  background: var(--accent-soft);
+  color: #173f9c;
+  font-weight: 600;
+}
+.lab01-app .guide-scroll {
+  overflow-y: auto;
+  background: #fff;
+}
+.lab01-app .guide-article {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+}
+
+/* ---------- підготовка: текст ---------- */
+.lab01-app .guide-article h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.25;
+  outline: none;
+}
+.lab01-app .guide-article h3 {
+  margin: 36px 0 12px;
+  font-size: 20px;
+}
+.lab01-app .guide-article h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.lab01-app .guide-article p {
+  margin: 0 0 12px;
+  max-width: 68ch;
+}
+.lab01-app .guide-article ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  max-width: 68ch;
+}
+.lab01-app .guide-article ul li {
+  margin: 5px 0;
+}
+.lab01-app .guide-article .note {
+  max-width: none;
+  margin: 20px 0;
+  padding: 12px 16px;
+  background: #fff8e1;
+  border-radius: 10px;
+}
+.lab01-app .facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 0 0 20px;
+}
+.lab01-app .facts dt {
+  font-weight: 650;
+}
+.lab01-app .facts dd {
+  margin: 0;
+}
+.lab01-app .formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin: 16px 0;
+  font-size: 21px;
+}
+
+/* ---------- підготовка: знімки ---------- */
+.lab01-app .fig {
+  margin: 20px 0;
+}
+.lab01-app .fig.medium {
+  max-width: 560px;
+}
+.lab01-app .fig-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 20px 0;
+}
+.lab01-app .fig-row .fig {
+  margin: 0;
+}
+.lab01-app .shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lab01-app button.shot {
+  cursor: zoom-in;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.lab01-app .screen button.shot {
+  cursor: zoom-in;
+}
+.lab01-app .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lab01-app .shot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lab01-app .shot line {
+  stroke: #1f2328;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.lab01-app .pin,
+.lab01-app .pin-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #1f2328;
+}
+.lab01-app .pin-dot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff;
+}
+.lab01-app .pin {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+}
+.lab01-app .fig figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.lab01-app .legend {
+  margin: 10px 0 0;
+  padding-left: 24px;
+  font-size: 15px;
+}
+.lab01-app .legend li {
+  margin: 4px 0;
+}
+.lab01-app .legend li::marker {
+  font-weight: 650;
+}
+
+/* ---------- підготовка: кроки ---------- */
+.lab01-app .guide-steps {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.lab01-app .guide-steps > li {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 18px 44px;
+}
+.lab01-app .guide-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: #173f9c;
+  font-size: 15px;
+  font-weight: 650;
+}
+.lab01-app .guide-steps > li.with-fig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: 28px;
+}
+.lab01-app .guide-steps .fig {
+  margin: 0;
+}
+.lab01-app .guide-steps p:last-child {
+  margin-bottom: 0;
+}
+.lab01-app .guide-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- збільшений знімок ---------- */
+.lab01-app .zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(24, 28, 32, 0.82);
+}
+.lab01-app .zoom .shot {
+  width: auto;
+}
+.lab01-app .zoom .shot img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+}
+.lab01-app .zoom-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* ---------- вузький екран ---------- */
+@media (max-width: 820px) {
+  .lab01-app .menu {
+    padding: 16px;
+  }
+  .lab01-app .menu-card {
+    margin: auto;
+    padding: 24px;
+  }
+  .lab01-app .menu h1 {
+    font-size: 25px;
+  }
+  .lab01-app .guide-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .lab01-app .guide-nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lab01-app .nav-group {
+    display: none;
+  }
+  .lab01-app .nav-item {
+    width: auto;
+    flex: none;
+    white-space: nowrap;
+  }
+  .lab01-app .guide-article {
+    padding: 20px 16px 32px;
+  }
+  .lab01-app .guide-steps > li.with-fig,
+  .lab01-app .fig-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab01-app .guide-steps > li.with-fig {
+    gap: 12px;
+  }
+}

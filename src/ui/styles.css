@@ -1,0 +1,572 @@
+/* Усі стилі лабораторної обмежено коренем .lab01, щоб не заважати спільному сайту */
+.lab01 {
+  --bg: #f4f5f2;
+  --panel: #ffffff;
+  --line: #dfe2dc;
+  --text: #1f2328;
+  --muted: #69707a;
+  --accent: #2563eb;
+  --accent-soft: #e5edfd;
+  --ok: #15803d;
+  --wait: #b45309;
+  --danger: #b91c1c;
+  --m1: #1a56c4;
+  --m2: #c4261a;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.lab01 * {
+  box-sizing: border-box;
+}
+.lab01 button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 7px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lab01 button:hover:not(:disabled) {
+  border-color: #b8bdb5;
+  background: #fafbf9;
+}
+.lab01 button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lab01 button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #173f9c;
+}
+.lab01 button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.lab01 button.primary:hover {
+  background: #1d4fd0;
+}
+.lab01 button.icon {
+  padding: 2px 8px;
+  line-height: 1.2;
+}
+.lab01 button.danger {
+  color: var(--danger);
+}
+.lab01 button.danger-text {
+  color: var(--danger);
+  border-color: transparent;
+  background: transparent;
+}
+.lab01 .muted {
+  color: var(--muted);
+}
+.lab01 .small {
+  font-size: 12px;
+}
+.lab01 .hidden {
+  display: none !important;
+}
+
+/* ---------- верхня смуга ---------- */
+.lab01 .topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.lab01 .topbar .title .num {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lab01 .topbar .title .name {
+  font-weight: 650;
+  font-size: 15px;
+}
+.lab01 .topbar .modes {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.lab01 .mode-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5px 14px;
+  border-radius: 9px;
+}
+.lab01 .mode-tab .mode-name {
+  font-weight: 600;
+}
+.lab01 .mode-tab .mode-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lab01 .mode-tab.active .mode-sub {
+  color: #3557a8;
+}
+.lab01 .settings-btn {
+  font-size: 18px;
+}
+
+/* ---------- основна область ---------- */
+.lab01 .main {
+  display: grid;
+  grid-template-columns: 1fr minmax(380px, 30%);
+  min-height: 0;
+}
+.lab01 .viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #dfe6df;
+}
+.lab01 .viewport canvas {
+  display: block;
+  touch-action: none;
+}
+.lab01 .toolbar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+.lab01 .tgroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
+}
+.lab01 .tgroup button {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.lab01 .tlabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 0 4px;
+}
+.lab01 .tooltip {
+  position: absolute;
+  z-index: 5;
+  padding: 4px 9px;
+  background: rgba(31, 35, 40, 0.92);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+  pointer-events: none;
+  max-width: 340px;
+}
+.lab01 .toasts {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(520px, 70%);
+  z-index: 6;
+}
+.lab01 .toast {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: #fffdf3;
+  border: 1px solid #ecdca0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.4s;
+}
+.lab01 .toast.out {
+  opacity: 0;
+}
+.lab01 .toast button {
+  border: none;
+  background: transparent;
+  margin-left: auto;
+}
+.lab01 .popover {
+  position: absolute;
+  top: 60px;
+  right: 12px;
+  z-index: 8;
+  width: 340px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+.lab01 .popover h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.lab01 .popover .check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+.lab01 .popover .row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.lab01 .popover.teacher {
+  left: 12px;
+  right: auto;
+  top: auto;
+  bottom: 12px;
+  width: 360px;
+  background: #fff8f8;
+  border-color: #f0c8c8;
+}
+.lab01 .teacher dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.lab01 .teacher dt {
+  color: var(--muted);
+}
+.lab01 .teacher dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- бічна панель ---------- */
+.lab01 .sidebar {
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lab01 .section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lab01 .section-head {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  font-weight: 650;
+  font-size: 14px;
+  text-align: left;
+  border-radius: 12px;
+}
+.lab01 .section-body {
+  padding: 0 12px 12px;
+}
+.lab01 .section.collapsed .section-body {
+  display: none;
+}
+.lab01 .section.collapsed .chev {
+  transform: rotate(-90deg);
+}
+.lab01 .steps {
+  margin: 0;
+  padding-left: 20px;
+}
+.lab01 .steps li {
+  margin: 3px 0;
+}
+.lab01 .mgrid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.lab01 .mgrid .mlabel {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lab01 .mgrid .mlabel.strong {
+  font-weight: 650;
+  color: var(--text);
+  font-size: 13px;
+}
+.lab01 .mgrid .val {
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  text-align: right;
+}
+.lab01 .mgrid .val.big {
+  font-size: 20px;
+  font-weight: 650;
+}
+.lab01 .marks button.m1 {
+  color: var(--m1);
+}
+.lab01 .marks button.m2 {
+  color: var(--m2);
+}
+.lab01 .marks .row,
+.lab01 .jactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* ---------- журнал ---------- */
+.lab01 .journal .patm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lab01 .journal input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  background: #fff;
+}
+.lab01 .journal input:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+.lab01 .jtable input {
+  padding: 3px;
+  font-size: 15px;
+}
+.lab01 .jtable .col-series input {
+  width: 2em;
+}
+.lab01 .jtable .col-T input {
+  width: 3.1em;
+}
+.lab01 .jtable .col-h input {
+  width: 4.1em;
+}
+.lab01 .jtable .col-l input {
+  width: 3.5em;
+}
+.lab01 .journal input.big {
+  width: 7em;
+  font-size: 18px;
+}
+.lab01 .journal input.flash {
+  animation: lab01flash 1s;
+}
+@keyframes lab01flash {
+  0% {
+    background: #fff2a8;
+  }
+  100% {
+    background: #fff;
+  }
+}
+.lab01 .jscroll {
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lab01 .jtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.lab01 .jtable th {
+  position: sticky;
+  top: 0;
+  background: #f1f3ef;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 5px 2px;
+  text-align: right;
+  white-space: nowrap;
+  z-index: 1;
+}
+.lab01 .jtable td {
+  padding: 2px;
+  border-top: 1px solid #eef0ec;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.lab01 .jtable td.num {
+  color: var(--muted);
+  font-size: 12px;
+  padding-right: 3px;
+}
+.lab01 .jtable button.icon {
+  padding: 2px 5px;
+}
+.lab01 .jtable td.calc {
+  color: #374151;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lab01 .jtable td.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 10px;
+}
+.lab01 .jtable tr.draft td {
+  background: #f7f9ff;
+}
+.lab01 .jmsg {
+  color: var(--wait);
+  font-size: 12px;
+  min-height: 1em;
+  margin-top: 4px;
+}
+.lab01 .jnote {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+/* ---------- графік ---------- */
+.lab01 .chart canvas {
+  width: 100%;
+  height: 260px;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lab01 .chart-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.lab01 .chart-tabs .tab {
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.lab01 .chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.lab01 .chart-legend .lg i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* ---------- рядок стану ---------- */
+.lab01 .statusbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.lab01 .statusbar .label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.lab01 .statusbar .time {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 5.2em;
+}
+.lab01 .statusbar .speeds {
+  display: flex;
+  gap: 4px;
+}
+.lab01 .statusbar .speed {
+  padding: 2px 9px;
+}
+.lab01 .statusbar .spacer {
+  flex: 1;
+}
+.lab01 .ind {
+  padding: 3px 10px 3px 22px;
+  border-radius: 999px;
+  position: relative;
+  font-size: 13px;
+  background: #f3f4f2;
+}
+.lab01 .ind::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+.lab01 .ind.ok {
+  color: var(--ok);
+  background: #ecf8ef;
+}
+.lab01 .ind.ok::before {
+  background: var(--ok);
+}
+.lab01 .ind.wait {
+  color: var(--wait);
+  background: #fdf4e7;
+}
+.lab01 .ind.wait::before {
+  background: #f59e0b;
+  animation: lab01pulse 1s infinite;
+}
+@keyframes lab01pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 1100px) {
+  .lab01 .main {
+    grid-template-columns: 1fr 360px;
+  }
+  .lab01 .topbar .title .name {
+    font-size: 13px;
+  }
+}

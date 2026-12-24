@@ -1,0 +1,20 @@
+{
+  "name": "lab01-gas-laws",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "3D-симуляція лабораторної роботи №1: вивчення рівняння стану ідеального газу",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
